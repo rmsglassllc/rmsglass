@@ -23,6 +23,13 @@ const Header = () => {
     }
   };
 
+  const handleLogoClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
+    if (location.pathname === "/") {
+      e.preventDefault();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+  };
+
   const navLinks = [
     { name: "Home", path: "/" },
     { name: "Windows", path: "/windows" },
@@ -90,7 +97,11 @@ const Header = () => {
 
         <div className="flex items-center justify-between h-20 lg:h-24">
           {/* Logo - Positioned to reach top and extend below */}
-          <Link to="/" className="absolute left-4 sm:left-6 lg:left-8 top-0 flex items-start z-10">
+          <Link 
+            to="/" 
+            onClick={handleLogoClick}
+            className="absolute left-4 sm:left-6 lg:left-8 top-0 flex items-start z-10"
+          >
             <div className="relative">
               {/* White background circle */}
               <div className="absolute inset-0 bg-white rounded-full shadow-lg"></div>
