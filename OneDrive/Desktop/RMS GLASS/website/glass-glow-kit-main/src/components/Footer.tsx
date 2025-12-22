@@ -1,14 +1,27 @@
 import { Phone, Mail, MapPin, MessageSquare } from "lucide-react";
+import { Link, useLocation } from "react-router-dom";
 import rmsLogo from "@/assets/rms-logo.jpg";
 
 const Footer = () => {
+  const location = useLocation();
+  
+  const handleContactClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
+    if (location.pathname === "/") {
+      e.preventDefault();
+      const contactSection = document.getElementById("contact");
+      if (contactSection) {
+        contactSection.scrollIntoView({ behavior: "smooth" });
+      }
+    }
+  };
+
   const services = [
-    "Window Installation",
-    "Window Repair",
-    "Shower Enclosures",
-    "Custom Mirrors",
-    "Glass Tabletops",
-    "Emergency Service",
+    { name: "Window Installation", path: "/windows" },
+    { name: "Window Repair", path: "/windows" },
+    { name: "Shower Enclosures", path: "/showers" },
+    { name: "Custom Mirrors", path: "/services/custom-mirrors" },
+    { name: "Glass Tabletops", path: "/services/glass-tabletops" },
+    { name: "Emergency Service", path: "/#contact", isContact: true },
   ];
 
   const areas = [
@@ -58,9 +71,22 @@ const Footer = () => {
             <ul className="space-y-2">
               {services.map((service, index) => (
                 <li key={index}>
-                  <a href="#" className="text-background/60 hover:text-background transition-colors text-sm">
-                    {service}
-                  </a>
+                  {service.isContact ? (
+                    <a 
+                      href="/#contact" 
+                      onClick={handleContactClick}
+                      className="text-background/60 hover:text-background transition-colors text-sm"
+                    >
+                      {service.name}
+                    </a>
+                  ) : (
+                    <Link 
+                      to={service.path} 
+                      className="text-background/60 hover:text-background transition-colors text-sm"
+                    >
+                      {service.name}
+                    </Link>
+                  )}
                 </li>
               ))}
             </ul>
